@@ -1,0 +1,33 @@
+[gd_scene load_steps=2 format=3 uid="uid://c4dr2857j23co"]
+
+[ext_resource type="PackedScene" uid="uid://cl8woedxq6b7y" path="res://assets/controller_test.glb" id="1_0fg8m"]
+
+[node name="controller_test" instance=ExtResource("1_0fg8m")]
+
+[node name="StaticBody3D" parent="Stage" index="0"]
+collision_mask = 7
+
+[node name="Cube2-rigid" parent="." index="1"]
+collision_layer = 4
+collision_mask = 7
+mass = 0.01
+
+[node name="Cube1-rigid" parent="." index="2"]
+collision_layer = 4
+collision_mask = 7
+mass = 0.01
+
+[node name="Cube4-rigid" parent="." index="3"]
+collision_layer = 4
+collision_mask = 7
+mass = 0.01
+
+[node name="Cube3-rigid" parent="." index="4"]
+collision_layer = 4
+collision_mask = 7
+mass = 0.01
+
+[node name="Cube5-rigid" parent="." index="5"]
+collision_layer = 4
+collision_mask = 7
+mass = 0.01

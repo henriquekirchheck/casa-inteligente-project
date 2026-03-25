@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://cr0732a4y07jp"]
+
+[ext_resource type="Script" uid="uid://yc3bvrwyws1n" path="res://server.gd" id="1_ulcgi"]
+[ext_resource type="PackedScene" uid="uid://dfaxj1k4ps2dm" path="res://scenes/player/player.tscn" id="2_3253y"]
+[ext_resource type="Environment" uid="uid://dc1nfsg1gy51v" path="res://environment.tres" id="2_nxogm"]
+[ext_resource type="PackedScene" uid="uid://cl8woedxq6b7y" path="res://assets/controller_test.glb" id="3_u3cyc"]
+
+[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_nxogm"]
+exposure_sensitivity = 80.0
+
+[node name="Root" type="Node"]
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Node3D"]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_energy = 3.0
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Node3D"]
+environment = ExtResource("2_nxogm")
+camera_attributes = SubResource("CameraAttributesPhysical_nxogm")
+
+[node name="Scene" type="Node3D" parent="Node3D"]
+
+[node name="CharacterBody3D" parent="Node3D/Scene" instance=ExtResource("2_3253y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 5)
+
+[node name="controller_test" parent="Node3D/Scene" instance=ExtResource("3_u3cyc")]
+
+[node name="Server" type="Node" parent="."]
+script = ExtResource("1_ulcgi")

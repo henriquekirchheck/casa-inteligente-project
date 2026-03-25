@@ -1,0 +1,76 @@
+[gd_scene load_steps=13 format=3 uid="uid://dfaxj1k4ps2dm"]
+
+[ext_resource type="Script" uid="uid://b7f27udfos5dc" path="res://scenes/player/player.gd" id="1_8afob"]
+[ext_resource type="Script" uid="uid://brqco1t7hatuo" path="res://scenes/player/camera.gd" id="2_dovo2"]
+[ext_resource type="Script" uid="uid://rjdwf68yqvcj" path="res://scripts/state/state_machine.gd" id="3_lvxji"]
+[ext_resource type="Script" uid="uid://d3sy5dafa4vxr" path="res://scenes/player/state/idle.gd" id="4_0owmy"]
+[ext_resource type="Script" uid="uid://csqcoqfdfvck1" path="res://scenes/player/state/walking.gd" id="5_qek5x"]
+[ext_resource type="Script" uid="uid://pvx3p6w36hqv" path="res://scenes/player/state/jumping.gd" id="6_5gtgg"]
+[ext_resource type="Script" uid="uid://d2tk751hrfbeu" path="res://scenes/player/state/running.gd" id="6_qek5x"]
+[ext_resource type="Script" uid="uid://vnkdtxsebjkv" path="res://scenes/player/state/falling.gd" id="7_h17s1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nxogm"]
+radius = 0.35
+height = 1.7
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3253y"]
+radius = 0.35
+height = 1.7
+
+[sub_resource type="LabelSettings" id="LabelSettings_0owmy"]
+font_size = 36
+
+[sub_resource type="GDScript" id="GDScript_0owmy"]
+script/source = "extends Label
+
+func _on_state_machine_changed(state: String) -> void:
+	text = state
+"
+
+[node name="CharacterBody3D" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("1_8afob")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_nxogm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_3253y")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5243155, 0)
+script = ExtResource("2_dovo2")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("3_lvxji")
+metadata/_custom_type_script = "uid://rjdwf68yqvcj"
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("4_0owmy")
+metadata/_custom_type_script = "uid://cadssylxha2x8"
+
+[node name="Walking" type="Node" parent="StateMachine"]
+script = ExtResource("5_qek5x")
+metadata/_custom_type_script = "uid://cadssylxha2x8"
+
+[node name="Running" type="Node" parent="StateMachine"]
+script = ExtResource("6_qek5x")
+metadata/_custom_type_script = "uid://cadssylxha2x8"
+
+[node name="Jumping" type="Node" parent="StateMachine"]
+script = ExtResource("6_5gtgg")
+metadata/_custom_type_script = "uid://cadssylxha2x8"
+
+[node name="Falling" type="Node" parent="StateMachine"]
+script = ExtResource("7_h17s1")
+metadata/_custom_type_script = "uid://cadssylxha2x8"
+
+[node name="State" type="Label" parent="."]
+offset_right = 191.0
+offset_bottom = 54.0
+text = "DEFAULT"
+label_settings = SubResource("LabelSettings_0owmy")
+script = SubResource("GDScript_0owmy")
+
+[connection signal="changed" from="StateMachine" to="State" method="_on_state_machine_changed"]
