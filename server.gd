@@ -7,9 +7,10 @@ func _ready() -> void:
 			return true
 	})
 
-	var paramroute := HttpRouter.new('/:test', {
+	var paramroute := HttpRouter.new('/obj/:id', {
 		'get': func(request: HttpRequest, response: HttpResponse):
-			response.send(200, 'hello world %s' % request.parameters['test'])
+			owner.call_deferred("toggle", request.parameters['id'])
+			response.send(200, "Done")
 			return true
 	})
 
