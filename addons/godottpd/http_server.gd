@@ -252,7 +252,7 @@ func __perform_current_request(client: StreamPeer, request: HttpRequest):
 							response.send(400, "%s is not present in the allowed origins" % origin)
 						return
 
-					found = router.router.handle_options(request, response)
+					found = router.handle_options.call(request, response)
 			#break
 	if not found:
 		response.send(404, "Not found")
