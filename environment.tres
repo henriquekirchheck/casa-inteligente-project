@@ -1,4 +1,4 @@
-[gd_resource type="Environment" load_steps=3 format=3 uid="uid://dc1nfsg1gy51v"]
+[gd_resource type="Environment" format=3 uid="uid://dc1nfsg1gy51v"]
 
 [sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_yk5tl"]
 ground_color = Color(1, 1, 1, 1)
@@ -16,7 +16,6 @@ ssil_enabled = true
 glow_enabled = true
 glow_strength = 0.1
 glow_bloom = 0.1
-glow_blend_mode = 1
 adjustment_enabled = true
 adjustment_contrast = 1.3
 adjustment_saturation = 1.3

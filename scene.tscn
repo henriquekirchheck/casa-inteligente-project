@@ -1,11 +1,11 @@
-[gd_scene load_steps=12 format=3 uid="uid://cr0732a4y07jp"]
+[gd_scene format=3 uid="uid://cr0732a4y07jp"]
 
 [ext_resource type="Script" uid="uid://yc3bvrwyws1n" path="res://server.gd" id="1_ulcgi"]
-[ext_resource type="Script" uid="uid://ey53jjej0sdb" path="res://scene.gd" id="1_y2354"]
+[ext_resource type="Script" path="res://scene.gd" id="1_y2354"]
 [ext_resource type="PackedScene" uid="uid://dfaxj1k4ps2dm" path="res://scenes/player/player.tscn" id="2_3253y"]
 [ext_resource type="Environment" uid="uid://dc1nfsg1gy51v" path="res://environment.tres" id="2_nxogm"]
 [ext_resource type="PackedScene" uid="uid://cl8woedxq6b7y" path="res://assets/controller_test.glb" id="3_u3cyc"]
-[ext_resource type="Script" uid="uid://clhw0chaioh6" path="res://test.gd" id="4_m7jmp"]
+[ext_resource type="Script" path="res://test.gd" id="4_m7jmp"]
 [ext_resource type="PackedScene" uid="uid://b8diqriuaqu42" path="res://assets/house/walls.glb" id="7_ni31j"]
 
 [sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_nxogm"]
@@ -19,41 +19,41 @@ bounce = 1.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_m7jmp"]
 
-[node name="Root" type="Node"]
+[node name="Root" type="Node" unique_id=557654895]
 script = ExtResource("1_y2354")
 
-[node name="Node3D" type="Node3D" parent="."]
+[node name="Node3D" type="Node3D" parent="." unique_id=759406663]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Node3D"]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Node3D" unique_id=126328504]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 light_energy = 3.0
 shadow_enabled = true
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Node3D"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Node3D" unique_id=1086245845]
 environment = ExtResource("2_nxogm")
 camera_attributes = SubResource("CameraAttributesPhysical_nxogm")
 
-[node name="Scene" type="Node3D" parent="Node3D"]
+[node name="Scene" type="Node3D" parent="Node3D" unique_id=165246469]
 
-[node name="CharacterBody3D" parent="Node3D/Scene" instance=ExtResource("2_3253y")]
+[node name="CharacterBody3D" parent="Node3D/Scene" unique_id=1416778805 instance=ExtResource("2_3253y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 5)
 
-[node name="controller_test" parent="Node3D/Scene" instance=ExtResource("3_u3cyc")]
+[node name="controller_test" parent="Node3D/Scene" unique_id=1574845875 instance=ExtResource("3_u3cyc")]
 
-[node name="RigidBody3D" type="RigidBody3D" parent="Node3D/Scene"]
+[node name="RigidBody3D" type="RigidBody3D" parent="Node3D/Scene" unique_id=1552210739]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8882136, 8.996826)
 physics_material_override = SubResource("PhysicsMaterial_u3cyc")
 script = ExtResource("4_m7jmp")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/Scene/RigidBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/Scene/RigidBody3D" unique_id=1301009071]
 shape = SubResource("SphereShape3D_u3cyc")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/Scene/RigidBody3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/Scene/RigidBody3D" unique_id=1413249481]
 mesh = SubResource("SphereMesh_m7jmp")
 
-[node name="Server" type="Node" parent="."]
+[node name="Server" type="Node" parent="." unique_id=1131851484]
 script = ExtResource("1_ulcgi")
 
-[node name="walls" parent="." instance=ExtResource("7_ni31j")]
+[node name="walls" parent="." unique_id=1655909934 instance=ExtResource("7_ni31j")]
 transform = Transform3D(2.0676675, 0, 0, 0, 2.0676675, 0, 0, 0, 2.0676675, -16.775238, 4.7064056, -32.081276)
